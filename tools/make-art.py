@@ -67,8 +67,13 @@ def hero(c):
     b+=f'<g class="in">{text("orphan-tests found the 4 its CI never runs.",1148,606,"head",25,c["warn"],anchor="r")}</g>'
     return svg(W,H,'Aadi Sharma, software developer. A field of 1,171 dots, one per test file in a public project. A scan turns them green, except the 4 that CI never runs.',css,b,c)
 CW,CH=640,440
+def button(right,y,c,label='open'):
+    w=width(label,'head',21); x=right-w-62
+    return (f'<rect x="{x:.0f}" y="{y}" width="{w+62:.0f}" height="38" rx="19" fill="{c["a"]}"/>'+text(label,x+18,y+26,'head',21,c['bg'])
+      +f'<g class="go"><path d="M{right-34} {y+19}h15m-7 -7l7 7l-7 7" fill="none" stroke="{c["bg"]}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>')
+GO='@keyframes go{0%,60%,100%{transform:none}80%{transform:translateX(5px)}}.go{animation:go 1.8s ease-in-out infinite}'
 def frame(title,line1,line2,c):
-    return text(title,36,66,'head',36,c['ink'],-.4)+text(line1,36,CH-62,'body',25,c['mute'])+text(line2,36,CH-28,'body',25,c['mute'])
+    return button(CW-30,36,c)+text(title,36,66,'head',36,c['ink'],-.4)+text(line1,36,CH-62,'body',25,c['mute'])+text(line2,36,CH-28,'body',25,c['mute'])
 def orphan(c):
     L=Loop(9); b=frame('orphan-tests','Finds test files that no CI job runs,','and says why. Published on npm.',c)
     cmd='npx orphan-tests'; y=124; f,gs,k,out,w=layout(cmd,'mono',25); x=68
@@ -81,7 +86,7 @@ def orphan(c):
     b+=f'<g {L.show(44)}>{dots([bad],c["warn"],5)}<circle cx="{bad[0]}" cy="{bad[1]}" r="12" fill="none" stroke="{c["warn"]}" stroke-width="3"/></g>'
     b+=f'<g {L.show(52)}>{text("Never run by CI (1)",36,236,"mono",23,c["warn"])}</g><g {L.show(56)}>{text("test/browser.spec.js",64,270,"mono",23,c["ink"])}</g>'
     b+=f'<g {L.show(60)}>{text("94 test files: 93 run in CI",36,318,"mono",23,c["mute"])}</g>'
-    return svg(CW,CH,'orphan-tests: finds test files that no CI job runs. Example output from the dayjs project: 94 test files, 93 run in CI, 1 never runs.',L.css,b,c)
+    return svg(CW,CH,'orphan-tests: finds test files that no CI job runs. Example output from the dayjs project: 94 test files, 93 run in CI, 1 never runs.',L.css+GO,b,c)
 def heal(c):
     L=Loop(9); b=frame('selfhealing-cicd','Watches live error rate after a deploy','and rolls back a bad one by itself.',c)
     base,th=300,206
@@ -93,7 +98,7 @@ def heal(c):
     for i,(x,y) in enumerate([(262,156),(310,150),(358,156)]): b+=f'<circle {L.show(30+i*6)} cx="{x}" cy="{y}" r="9" fill="{c["bg"]}" stroke="{c["warn"]}" stroke-width="4"/>'
     b+=f'<g {L.show(47)}><path d="M402 {base+16}V120" stroke="{c["ok"]}" stroke-width="2"/>{text("rolled back",414,136,"head",23,c["ok"])}</g>'
     b+=ln('M402 148C426 158 432 286 462 294L496 298L530 293L566 297L604 294',c['ok'],50,68)
-    return svg(CW,CH,'selfhealing-cicd: an error rate line rises above its limit after a deploy, three checks fail, and an automatic rollback brings it back down.',L.css,b,c)
+    return svg(CW,CH,'selfhealing-cicd: an error rate line rises above its limit after a deploy, three checks fail, and an automatic rollback brings it back down.',L.css+GO,b,c)
 def editor(c):
     L=Loop(9); b=frame('realtime-doc-editor','Several people edit one document at once.','Built on CRDTs, with a live demo.',c)
     b+=f'<rect x="36" y="100" width="568" height="222" rx="10" fill="none" stroke="{c["edge"]}" stroke-width="2"/>'
@@ -103,7 +108,7 @@ def editor(c):
         return (f'<defs><clipPath id="c{i}"><rect {k} x="{x-700}" y="{y-60}" width="{700+w:.1f}" height="84"/></clipPath></defs><g clip-path="url(#c{i})">{text(s,x,y,"head",42,c["ink"],-.4)}</g>'
           f'<g {k}><path d="M{x+w+3:.1f} {y-40}V{y+10}" stroke="{col}" stroke-width="4"/><rect x="{x+w+3:.1f}" y="{y-62}" width="{tag:.1f}" height="28" rx="4" fill="{col}"/>{text(who,x+w+12,y-41,"body",20,c["bg"])}</g>')
     b+=typed('Two people typing.',186,c['a'],'You',4,48,1)+typed('Both edits survive.',282,c['warn'],'Teammate',10,58,2)
-    return svg(CW,CH,'realtime-doc-editor: two cursors type into the same document at the same time and both edits survive.',L.css,b,c)
+    return svg(CW,CH,'realtime-doc-editor: two cursors type into the same document at the same time and both edits survive.',L.css+GO,b,c)
 def rag(c):
     L=Loop(9); b=frame('rag-codebase-qa','Answers questions about a codebase','and cites the file and line.',c)
     b+=text('How does Click parse command-line options?',36,130,'head',25,c['ink'],extra=L.show(3))
@@ -112,7 +117,7 @@ def rag(c):
     for j in range(7): b+=dots(pts[j*4:j*4+4] if j<6 else pts[24:27],c['ok'],8,L.show(30+j*4))
     b+=f'<circle {L.show(60)} cx="{pts[27][0]}" cy="{pts[27][1]}" r="7" fill="none" stroke="{c["warn"]}" stroke-width="4"/>'
     b+=text('27 of 28',408,250,'big',40,c['ink'],-1,extra=L.show(64))+text('right file in top 3',408,280,'body',22,c['mute'],extra=L.show(64))
-    return svg(CW,CH,'rag-codebase-qa: answers questions about a codebase and cites the file. The right file was in the top 3 results for 27 of 28 test questions.',L.css,b,c)
+    return svg(CW,CH,'rag-codebase-qa: answers questions about a codebase and cites the file. The right file was in the top 3 results for 27 of 28 test questions.',L.css+GO,b,c)
 
 PINK,VIO,CY='#ff5fa2','#9d7bff','#4de1ff'
 N=dict(bg='#0c0d1a',edge='#2d3052',ink='#f4f3ff',mute='#a5a8cc',dim='#33365a',ok='#3df5a5',warn='#ffcb52',a=CY)
@@ -215,6 +220,36 @@ def snake(c):
         z=16-i*.7; b+=f'<g class="s" style="animation-delay:{i*.045:.3f}s"><rect x="{s0[0]-z/2:.1f}" y="{s0[1]-z/2:.1f}" width="{z:.1f}" height="{z:.1f}" rx="{4 if i else 5}" fill="{c["ok"] if i else "#d8ffe9"}"/></g>'
     b+='</g>'; print('snake steps',n,'seconds',round(secs,1))
     return svg(W,H,'A snake game in which the snake eats the name Aadi Sharma, letter by letter.',css,b,c)
+
+def guide(c):
+    W,H=1200,96; cmd='ls ~/projects'; f,gs,k,out,w=layout(cmd,'mono',30); x=74
+    xs=[x+o[1] for o in out]+[x+w]; L=Loop(12)
+    b=text('$',40,60,'mono',30,c['ok'])+f'<defs><clipPath id="t"><rect {L.steps(xs,2,14)} x="{x-600}" y="20" width="{600+w:.1f}" height="60"/></clipPath></defs><g clip-path="url(#t)">{text(cmd,x,60,"mono",30,c["ink"])}</g>'
+    t='Tap a card to open the code'; tw=width(t,'head',27)
+    b+=text(t,1160-tw-150,58,'head',27,PINK)
+    for i in range(3): b+=f'<path class="dn" style="animation-delay:{i*.18:.2f}s" d="M{1050+i*36} 40l12 13l12 -13" fill="none" stroke="{(PINK,VIO,CY)[i]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    css=L.css+'@keyframes dn{0%,100%{transform:none;opacity:.45}50%{transform:translateY(8px);opacity:1}}.dn{animation:dn 1.3s ease-in-out infinite}'
+    return svg(W,H,'My projects. Tap a card to open the code.',css,b,c)
+def hiro(c):
+    W,H=1200,470; L=Loop(12)
+    css=''
+    b=button(W-36,38,c)+text('HIRO',44,94,'big',68,'url(#h)',-1)
+    b+=f'<defs><linearGradient id="h" gradientUnits="userSpaceOnUse" x1="44" y1="0" x2="270" y2="0"><stop stop-color="{PINK}"/><stop offset="1" stop-color="{CY}"/></linearGradient></defs>'
+    b+=text('A private AI agent that runs on your own',44,146,'body',27,c['mute'])+text('machine and learns from its mistakes.',44,182,'body',27,c['mute'])
+    def bubble(y,s,col,at,x=44):
+        w=width(s,'mono',22)+36
+        return f'<g {L.show(at)}><rect x="{x}" y="{y}" width="{w:.0f}" height="48" rx="12" fill="none" stroke="{col}" stroke-width="2.5"/>{text(s,x+18,y+31,"mono",22,c["ink"])}</g>'
+    b+=bubble(226,'you: that answer was wrong',PINK,4)+bubble(290,'hiro: noted, saving a lesson',c['ok'],18)+bubble(354,'next chat: recalls the lesson',CY,52)
+    # The memory graph: links are drawn, then each idea lights up.
+    N_={'mistake':(700,206,PINK),'lesson':(850,300,c['ok']),'facts':(690,382,VIO),'chats':(1010,190,VIO),'recall':(1050,350,CY),'sleep':(880,418,c['warn'])}
+    E_=[('mistake','lesson',22,28),('chats','facts',28,34),('facts','lesson',32,38),('lesson','recall',44,50),('sleep','facts',36,42),('chats','recall',38,44),('sleep','recall',42,48)]
+    for a,z,s0,s1 in E_: b+=f'<path {L.draw(s0,s1)} pathLength="1" d="M{N_[a][0]} {N_[a][1]}L{N_[z][0]} {N_[z][1]}" stroke="{c["dim"] if "lesson" not in(a,z) else c["ok"]}" stroke-width="3.5"/>'
+    at=dict(mistake=8,lesson=26,facts=30,chats=24,recall=48,sleep=34)
+    for i,(n,(x,y,col)) in enumerate(N_.items()):
+        big=26 if n=='lesson' else 18
+        b+=f'<g {L.show(at[n])}><circle class="pl" style="animation-delay:{i*.4:.1f}s" cx="{x}" cy="{y}" r="{big+12}" fill="{col}" opacity=".18"/><circle cx="{x}" cy="{y}" r="{big}" fill="{col}"/>{text(n,x+big+14,y+8,"head",24,c["ink"])}</g>'
+    css=L.css+GO+'@keyframes pl{50%{transform:scale(1.35)}}.pl{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-in-out infinite}'
+    return svg(W,H,'HIRO, a private AI agent that runs on your own machine. You correct an answer, it saves a lesson, links it to what it knows, and recalls it in the next chat.',css,b,c)
 os.makedirs('neon/assets',exist_ok=True)
-for n_,fn in dict(terminal=neo,snake=snake,orphan=orphan,heal=heal,editor=editor,rag=rag).items():
+for n_,fn in dict(terminal=neo,snake=snake,guide=guide,hiro=hiro,orphan=orphan,heal=heal,editor=editor,rag=rag).items():
     s_=fn(N); open(f'neon/assets/{n_}.svg','w',encoding='utf8',newline='\n').write(s_); print(n_,len(s_)//1024,'KB')
